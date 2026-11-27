@@ -303,8 +303,13 @@ sample_comparison <- sample_check |>
       all_of(comparison_variables),
       list(
         available = ~ sum(!is.na(.x)),
-        mean = ~ if (all(is.na(.x))) NA_real_
-        else mean(.x, na.rm = TRUE)
+        mean = ~ {
+          if (all(is.na(.x))) {
+            NA_real_
+          } else {
+            mean(.x, na.rm = TRUE)
+          }
+        }
       ),
       .names = "{.col}_{.fn}"
     ),
